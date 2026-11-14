@@ -96,5 +96,16 @@ return {
       fuzzy = { implementation = "prefer_rust_with_warning" },
     },
   },
-  { "kylechui/nvim-surround", event = "VeryLazy", opts = {} },
+  {
+    "kylechui/nvim-surround",
+    event = "VeryLazy",
+    opts = {
+      -- Opening brackets add no inner spaces, same as the closing ones.
+      surrounds = {
+        ["("] = { add = { "(", ")" } },
+        ["["] = { add = { "[", "]" } },
+        ["{"] = { add = { "{", "}" } },
+      },
+    },
+  },
 }
