@@ -2,6 +2,8 @@ android-sdk-cmdline-tools-latest
 bibata-cursor-theme
 brave-origin-bin
 calibre-bin
+dirb
+dirbuster
 everforest-gtk-theme-git
 ffuf
 gcalcli
@@ -27,6 +29,7 @@ suwayomi-jui-bin
 suwayomi-server-bin
 thorium-browser-bin
 vesktop-bin
+wfuzz
 wlogout
 wrk
 yt-dlp-drop-in

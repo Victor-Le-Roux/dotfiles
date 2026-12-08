@@ -208,6 +208,40 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Spell checking for prose",
 })
 
+-- What flake8 and ruff reject but listchars only shows faintly: trailing
+-- whitespace (except right before the cursor, while typing) and, where the
+-- indentation is spaces (expandtab, e.g. Python), an indentation holding a tab.
+local function refresh_bad_whitespace(win)
+  if not vim.api.nvim_win_is_valid(win) then
+    return
+  end
+  for _, id in ipairs(vim.w[win].vle_bad_whitespace or {}) do
+    pcall(vim.fn.matchdelete, id, win)
+  end
+  local ids = {}
+  local bufnr = vim.api.nvim_win_get_buf(win)
+  if vim.bo[bufnr].buftype == "" and vim.bo[bufnr].modifiable then
+    table.insert(ids, vim.fn.matchadd("VleBadWhitespace", [[\s\+\%#\@<!$]], -1, -1, { window = win }))
+    if vim.bo[bufnr].expandtab then
+      table.insert(ids, vim.fn.matchadd("VleBadWhitespace", [[^\s*\t\s*]], -1, -1, { window = win }))
+    end
+  end
+  vim.w[win].vle_bad_whitespace = ids
+end
+
+vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType", "OptionSet" }, {
+  group = group,
+  callback = function(args)
+    if args.event == "OptionSet" and args.match ~= "expandtab" and args.match ~= "modifiable" then
+      return
+    end
+    for _, win in ipairs(vim.fn.win_findbuf(args.buf)) do
+      refresh_bad_whitespace(win)
+    end
+  end,
+  desc = "Highlight trailing whitespace and tabs in space indentation",
+})
+
 vim.g.vle_word_count_enabled = false
 
 vim.api.nvim_create_user_command("WordCount", function()

@@ -37,6 +37,7 @@ local function pick_ui_palette(kitty, light_theme)
       panel = "#e6decb",
       panel_alt = "#eee7d5",
       search = "#7c573c",
+      bad_space = "#e7bfae",
     }
   end
 
@@ -51,6 +52,7 @@ local function pick_ui_palette(kitty, light_theme)
     panel = "#26233a",
     panel_alt = "#232136",
     search = "#31748f",
+    bad_space = "#6e3446",
   }
 end
 
@@ -101,8 +103,12 @@ local function apply_ui_colors(ui)
   set_hl("ColorColumn", { bg = ui.selection })
   set_hl("EndOfBuffer", { fg = ui.bg, bg = ui.bg })
   set_hl("NonText", { fg = ui.muted, bg = ui.bg })
-  set_hl("Whitespace", { fg = ui.border, bg = ui.bg })
-  set_hl("SpecialKey", { fg = ui.border, bg = ui.bg })
+  -- muted rather than border: the border colour is too close to the
+  -- background to tell a tab from spaces or to notice a trailing space.
+  set_hl("Whitespace", { fg = ui.muted, bg = ui.bg })
+  set_hl("SpecialKey", { fg = ui.muted, bg = ui.bg })
+  -- Trailing whitespace and tabs in space-indented files (commands.lua).
+  set_hl("VleBadWhitespace", { fg = ui.fg, bg = ui.bad_space })
   set_hl("WinSeparator", { fg = ui.border, bg = ui.bg })
   set_hl("VertSplit", { fg = ui.border, bg = ui.bg })
   set_hl("StatusLine", { fg = ui.fg, bg = ui.panel })

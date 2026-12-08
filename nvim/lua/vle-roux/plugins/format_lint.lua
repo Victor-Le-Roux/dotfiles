@@ -28,8 +28,11 @@ return {
             return { "clang-format" }
           end,
           cpp = { "clang-format" },
-          -- Sorts the imports (never removes them), then formats.
-          python = { "ruff_organize_imports", "ruff_format" },
+          -- Tabs in the indentation become spaces first: ruff refuses a file
+          -- mixing them (TabError) and would then fix nothing. Trailing
+          -- whitespace goes too, even when the code does not parse yet.
+          -- Then sorts the imports (never removes them) and formats.
+          python = { "expand_indent_tabs", "trim_whitespace", "ruff_organize_imports", "ruff_format" },
           lua = { "stylua" },
           javascript = prettier,
           javascriptreact = prettier,
@@ -45,6 +48,26 @@ return {
         },
         formatters = {
           c_formatter_42 = { command = "c_formatter_42", stdin = true },
+          -- Leading tabs to spaces at the buffer's tabstop, so the result
+          -- keeps the indentation as it was displayed.
+          expand_indent_tabs = {
+            format = function(_, ctx, lines, callback)
+              local tabstop = vim.bo[ctx.buf].tabstop
+              local out = {}
+              for i, line in ipairs(lines) do
+                local indent, rest = line:match("^([ \t]*)(.*)$")
+                if indent:find("\t", 1, true) then
+                  local width = 0
+                  for char in indent:gmatch(".") do
+                    width = char == "\t" and (math.floor(width / tabstop) + 1) * tabstop or width + 1
+                  end
+                  line = string.rep(" ", width) .. rest
+                end
+                out[i] = line
+              end
+              callback(nil, out)
+            end,
+          },
           -- flake8's line length outside projects configured for ruff
           -- (python.line_length), for the code and the wrapped imports.
           ruff_format = {

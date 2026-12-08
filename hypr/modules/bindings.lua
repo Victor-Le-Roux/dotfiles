@@ -116,3 +116,17 @@ bind(
     "CTRL + Print",
     hl.dsp.exec_cmd("hyprshot -m window --clipboard-only")
 )
+
+-- Screenshot shortcuts for keyboards without a Print key.
+bind(
+    mod .. " + S",
+    hl.dsp.exec_cmd("hyprshot -m region --clipboard-only")
+)
+bind(
+    mod .. " + SHIFT + S",
+    hl.dsp.exec_cmd("hyprshot -m output --clipboard-only")
+)
+bind(
+    mod .. " + CTRL + S",
+    hl.dsp.exec_cmd("hyprshot -m window --clipboard-only")
+)

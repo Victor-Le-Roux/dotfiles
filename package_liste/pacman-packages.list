@@ -34,6 +34,8 @@ cmake
 cpupower
 cracklib
 cronie
+dirb
+dirbuster
 direnv
 discord
 docker
@@ -74,6 +76,7 @@ gnome-keyring
 gnome-system-monitor
 gnome-themes-extra
 go
+gobuster
 gptfdisk
 graphviz
 greetd
@@ -85,6 +88,7 @@ gvfs
 gvfs-mtp
 hey-bin
 htop
+hydra
 hypridle
 hyprland
 hyprlock
@@ -133,6 +137,7 @@ mpv
 mpv-mpris
 mtools
 music-assistant-desktop
+mypy
 nano
 nasm
 neovim
@@ -171,6 +176,7 @@ pwgen
 pyenv
 python-dbus-next
 python-distutils-extra
+python-flake8
 python-pip
 python-pipx
 python-pyclip
@@ -200,12 +206,15 @@ sioyek
 slurp
 smartmontools
 soundux
+sqlmap
+sslscan
 starship
 stress-ng
 sudo
 suwayomi-jui-bin
 suwayomi-server-bin
 syncthing
+tailscale
 tesseract-data-eng
 tesseract-data-fra
 testssl.sh
@@ -235,12 +244,14 @@ valgrind
 vesktop-bin
 vim
 vlc
+vulkan-headers
 vulkan-radeon
 vulkan-tools
 wakeonlan
 waybar
 wayland-utils
 wev
+wfuzz
 whois
 wireplumber
 wl-clipboard
