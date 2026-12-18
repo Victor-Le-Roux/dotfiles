@@ -38,7 +38,8 @@ end
 local function start_session()
     run_if_available(
         "dbus-update-activation-environment",
-        "dbus-update-activation-environment --systemd HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+        "sh -c 'dbus-update-activation-environment --systemd HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+            .. " && systemctl --user start wayvnc-tailscale.service'"
     )
     start_once("waybar", "waybar")
     start_once("mako", "mako")

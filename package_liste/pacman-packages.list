@@ -101,6 +101,7 @@ inxi
 iotop
 iptables
 jdk21-openjdk
+jellyfin-desktop
 jq
 kdeconnect
 keepassxc
@@ -247,10 +248,12 @@ vim
 vlc
 vulkan-headers
 vulkan-radeon
+vulkan-swrast
 vulkan-tools
 wakeonlan
 waybar
 wayland-utils
+wayvnc
 wev
 wfuzz
 whois
